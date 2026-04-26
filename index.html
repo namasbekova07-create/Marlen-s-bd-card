@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Marlenkins</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: radial-gradient(circle at center, #1a1a2e, #0a0a12);
+            overflow: hidden;
+            color: #2d241e;
+            height: 100vh;
+        }
+
+        /* Stars maybe idk*/
+        .star {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 0 5px #fff;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* book design idkkkkkkkkkkkk */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1500px;
+            z-index: 10;
+            position: relative;
+        }
+        .book {
+            width: 850px;
+            height: 550px;
+            display: flex;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.7), inset 0 0 100px rgba(0,0,0,0.2);
+            border-radius: 5px 15px 15px 5px;
+            overflow: hidden;
+            border: 8px solid #3a3a4e;
+            transition: transform 0.5s ease;
+        }
+        .book:hover {
+            transform: scale(1.02);
+        }
+
+        /* page bir eki */
+        .page {
+            width: 50%;
+            padding: 40px;
+            background: linear-gradient(135deg, #fffaf0 0%, #f3e9d2 100%);
+            position: relative;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .left {
+            border-right: 2px solid rgba(0,0,0,0.1);
+            background: linear-gradient(-135deg, #fffaf0 0%, #ede3c8 100%);
+        }
+
+        h2 { color: #4a3b31; border-bottom: 2px solid #d4af37; padding-bottom: 10px; width: 100%; }
+
+        /* knopochki tipa*/
+        button {
+            padding: 10px 20px;
+            margin: 8px;
+            border-radius: 8px;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+            background: #fff;
+            font-family: 'Georgia';
+            font-weight: bold;
+            color: #4a3b31;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #d4af37;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* pictures kinda like memes */
+        img {
+            max-width: 180px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hidden { display: none; }
+        .nav { position: absolute; bottom: 20px; width: 80%; display: flex; justify-content: space-between; }
+        .page-number { position: absolute; bottom: 10px; font-style: italic; opacity: 0.5; }
+        
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #d4af37;
+            text-align: center;
+            font-size: 18px;
+            width: 60%;
+        }
+
+        /* MUUSIICCCCCC knopka koroche my eyes huurttttt */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+</style>
+</head>
+<body>
+
+<div id="musiiccc i want to cryy so mucchhh im sooo tireeedddd">
+    <button onclick="toggleMusic()"> Play/Pause the song</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="C:\Users\User\Downloads\WhatsApp Audio 2026-04-16 at 20.20.01 (1).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="book">
+        <div class="page left" id="L"></div>
+        <div class="page" id="R"></div>
+    </div>
+</div>
+
+<script>
+/*stars and like how they will fall and like system ig*/
+function createStar() {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.innerHTML = "✦";
+    const size = Math.random() * 15 + 5;
+    s.style.fontSize = size + "px";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = "-20px";
+    s.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    s.style.opacity = Math.random();
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 7000);
+}
+setInterval(createStar, 200);
+
+/* music but like so it can be played or stopped */
+let music = document.getElementById("bgMusic");
+function toggleMusic() {
+    if (music.paused) music.play();
+    else music.pause();
+}
+
+let step = 0;
+
+function render(){
+    let L = document.getElementById("L");
+    let R = document.getElementById("R");
+
+    if(step===0){
+        L.innerHTML = `
+            <h2>Are you Marlen? 😺</h2>
+            <button onclick="next()">Yes, that's me 😸</button>
+            <button onclick="show('m1')">No, I'm a stranger</button>
+            <div id="m1" class="hidden">
+                <p>Lying ain't good, bro 💀</p>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSul0lklnuStig202SiXNvYYD_OUvmFw9KaPA&s">
+            </div>
+            <div class="page-number">1</div>
+        `;
+        R.innerHTML = `
+            <div style="margin-top: 50px; font-size: 50px;">🪲</div>
+            <p style="color: #888;">blablablablablablabla(I did not know what to write)</p>
+            <p style="opacity:0.3; margin-top: 40px;">hint: 27</p>
+            <div class="page-number">2</div>
+        `;
+    }
+
+    else if(step===1){
+        L.innerHTML = `
+            <h2>Who sent this?</h2>
+            <button onclick="show('m2')">Just a random person</button>
+            <button onclick="next()">The best person ever 🥹</button>
+            <div id="m2" class="hidden">
+                <p>Ouch...</p>
+                <img src="https://ih1.redbubble.net/image.556301470.8538/flat,750x,075,f-pad,750x1000,f8f8f8.u2.jpg">
+            </div>
+            <div class="nav"><button onclick="back()">⬅️</button></div>
+            <div class="page-number">3</div>
+        `;
+        R.innerHTML = `
+            <div style="margin-top: 50px; font-size: 50px;">🐱🐱</div>
+            <p>You're doing great!</p>
+            <p style="opacity:0.3; margin-top: 40px;">hint: 04</p>
+            <div class="page-number">4</div>
+        `;
+    }
+
+    else if(step===2){
+        L.innerHTML = `
+            <h2>Whose biceps are bigger? 💪</h2>
+            <button onclick="showMeme('mine')">Mine</button>
+            <button onclick="showMeme('yours')">Yours</button>
+            <button onclick="next()">Clearly both 🤝</button>
+            <div id="m3"></div>
+            <div class="nav"><button onclick="back()">⬅️</button></div>
+            <div class="page-number">5</div>
+        `;
+        R.innerHTML = `
+            <div style="margin-top: 50px; font-size: 50px;">🐱✨</div>
+            <p style="opacity:0.3; margin-top: 40px;">hint: 07</p>
+            <div class="page-number">6</div>
+        `;
+    }
+
+    else if(step===3){
+        L.innerHTML = `
+            <h2>Birthday Month?</h2>
+            <button onclick="show('m4')">January</button>
+            <button onclick="next()">April</button>
+            <button onclick="show('m4')">December</button>
+            <div id="m4" class="hidden"><p>Really? Come onn, this wasn't even a question💀</p></div>
+            <div class="nav"><button onclick="back()">⬅️</button></div>
+            <div class="page-number">7</div>
+        `;
+        R.innerHTML = `
+            <img src="https://media.tenor.com/0v8X9N_8_bcAAAAC/cat-thinking.gif">
+            <p style="opacity:0.5;">🫶🏼</p>
+            <div class="page-number">8</div>
+        `;
+    }
+
+    else if(step===4){
+        L.innerHTML = `
+            <h2>Final Security Check 🔐</h2>
+            <p>Enter the secret code from hints:</p>
+            <input id="pass" placeholder="blabla">
+            <br>
+            <button onclick="check()">Unlock Wishes</button>
+            <div id="m5" class="hidden" style="color: red;">Wrong! Hints are on pages 2, 4, 6</div>
+            <div class="nav"><button onclick="back()">⬅️</button></div>
+            <div class="page-number">9</div>
+        `;
+        R.innerHTML = `
+            <div style="margin-top: 80px;">
+                <p>Hint 1: 27</p>
+                <p>Hint 2: 04</p>
+                <p>Hint 3: 07</p>
+            </div>
+            <div class="page-number">10</div>
+        `;
+    }
+
+    else if(step===5){
+        L.innerHTML = `
+            <div class="final">
+                <h2>🎉 HAPPY BIRTHDAY, MARLEN! 🎉</h2>
+                <p>THIS WAS MADE FOR YOU BY ME OBV</p>
+                <p>You passed my extra extra extra hard quiz!!!</p>
+		<p>Wish you all the best! Hope you will achieve all of your dreams 🫵🏿🪨</p>
+                <p><b>(So you have to rest, brooo. Or you will die without having a chance to experience everything)</b></p>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHOEldoPL12D68_e0YHd-KSkA_EoZqKcKQzA&s">
+            </div>
+        `;
+        R.innerHTML = `
+            <div class="final">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6DMC0cnbO7Sl0kJ7zX9GWX-OaujH3tazOzQ&s">
+                <h3>Enjoy your day to the fullest! 💖💖💖💖💖</h3>
+                <p style="font-size: 12px; margin-top: 20px;">(don't judge my skills, I'm a psychology student after all)</p>
+            </div>
+        `;
+    }
+}
+
+function next() { step++; render(); }
+function back() { step--; render(); }
+function show(id) { document.getElementById(id).classList.remove("hidden"); }
+
+function showMeme(type) {
+    let el = document.getElementById("m3");
+    if(type === 'mine') el.innerHTML = "<p>delulu?</p>";
+    else el.innerHTML = "<p>unfortunately...</p>";
+}
+
+function check() {
+    let v = document.getElementById("pass").value;
+    if(v === "270407") next();
+    else show('m5');
+}
+
+render();
+</script>
+</body>
+</html>
